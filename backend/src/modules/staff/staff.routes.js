@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { authenticate, authorize } from '../../middleware/auth.js';
+import * as ctrl from './staff.controller.js';
+const router = Router();
+router.use(authenticate);
+router.get('/', authorize('ADMIN'), ctrl.list);
+router.post('/', authorize('ADMIN'), ctrl.create);
+router.get('/:id', authorize('ADMIN'), ctrl.get);
+router.patch('/:id', authorize('ADMIN'), ctrl.update);
+router.post('/:id/attendance/login', ctrl.attendanceLogin);
+router.post('/:id/attendance/logout', ctrl.attendanceLogout);
+router.get('/:id/attendance', authorize('ADMIN'), ctrl.getAttendance);
+export default router;

@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { authenticate, authorize } from '../../middleware/auth.js';
+import * as ctrl from './ehr.controller.js';
+const router = Router();
+router.use(authenticate);
+router.post('/', authorize('DOCTOR'), ctrl.create);
+router.get('/', ctrl.list);
+router.get('/:id', ctrl.get);
+router.patch('/:id', authorize('DOCTOR'), ctrl.update);
+router.post('/:id/prescriptions', authorize('DOCTOR'), ctrl.addPrescription);
+router.get('/:id/prescriptions', ctrl.getPrescriptions);
+export default router;

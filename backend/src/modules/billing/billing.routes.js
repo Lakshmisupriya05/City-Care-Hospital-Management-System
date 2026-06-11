@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { authenticate, authorize } from '../../middleware/auth.js';
+import * as ctrl from './billing.controller.js';
+const router = Router();
+router.use(authenticate);
+router.get('/', ctrl.list);
+router.post('/', authorize('ADMIN','RECEPTIONIST'), ctrl.create);
+router.get('/:id', ctrl.get);
+router.patch('/:id', authorize('ADMIN','RECEPTIONIST'), ctrl.update);
+router.post('/:id/items', authorize('ADMIN','RECEPTIONIST'), ctrl.addItems);
+router.post('/:id/pay', authorize('ADMIN','RECEPTIONIST'), ctrl.recordPayment);
+router.get('/:id/pdf', ctrl.downloadPdf);
+export default router;

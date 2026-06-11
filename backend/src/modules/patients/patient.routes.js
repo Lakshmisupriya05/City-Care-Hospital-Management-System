@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { authenticate, authorize, ownerOrStaff } from '../../middleware/auth.js';
+import * as ctrl from './patient.controller.js';
+const router = Router();
+router.use(authenticate);
+router.get('/', authorize('ADMIN','DOCTOR','NURSE','RECEPTIONIST'), ctrl.list);
+router.post('/', authorize('ADMIN','RECEPTIONIST'), ctrl.create);
+router.get('/:id', ownerOrStaff('id'), ctrl.get);
+router.patch('/:id', authorize('ADMIN','RECEPTIONIST','DOCTOR'), ctrl.update);
+router.delete('/:id', authorize('ADMIN'), ctrl.remove);
+router.get('/:id/history', ownerOrStaff('id'), ctrl.history);
+router.get('/:id/timeline', ownerOrStaff('id'), ctrl.timeline);
+export default router;

@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { authenticate, authorize } from '../../middleware/auth.js';
+import * as ctrl from './appointment.controller.js';
+const router = Router();
+router.use(authenticate);
+router.get('/', ctrl.list);
+router.post('/', authorize('ADMIN','RECEPTIONIST','PATIENT','DOCTOR'), ctrl.book);
+router.get('/queue/:doctorId', ctrl.liveQueue);
+router.get('/:id', ctrl.get);
+router.patch('/:id', authorize('ADMIN','RECEPTIONIST','DOCTOR'), ctrl.update);
+router.patch('/:id/status', authorize('ADMIN','DOCTOR','RECEPTIONIST'), ctrl.updateStatus);
+router.delete('/:id', ctrl.cancel);
+export default router;

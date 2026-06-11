@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { authenticate, authorize } from '../../middleware/auth.js';
+import * as ctrl from './ward.controller.js';
+const router = Router();
+router.use(authenticate);
+router.get('/', ctrl.list);
+router.post('/', authorize('ADMIN'), ctrl.create);
+router.get('/admissions/active', ctrl.activeAdmissions);
+router.get('/:id/beds', ctrl.getBeds);
+router.patch('/beds/:bedId', authorize('ADMIN','NURSE'), ctrl.updateBed);
+router.post('/admissions', authorize('ADMIN','DOCTOR','NURSE'), ctrl.admit);
+router.patch('/admissions/:id/discharge', authorize('ADMIN','DOCTOR'), ctrl.discharge);
+export default router;

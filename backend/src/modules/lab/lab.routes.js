@@ -1,0 +1,14 @@
+import { Router } from 'express';
+import { authenticate, authorize } from '../../middleware/auth.js';
+import * as ctrl from './lab.controller.js';
+import multer from 'multer';
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024 } });
+const router = Router();
+router.use(authenticate);
+router.post('/', authorize('DOCTOR','NURSE','ADMIN'), ctrl.order);
+router.get('/', ctrl.list);
+router.get('/:id', ctrl.get);
+router.patch('/:id/status', authorize('ADMIN','NURSE','DOCTOR'), ctrl.updateStatus);
+router.post('/:id/result', authorize('ADMIN','NURSE'), upload.single('report'), ctrl.uploadResult);
+router.get('/:id/pdf', ctrl.downloadPdf);
+export default router;
